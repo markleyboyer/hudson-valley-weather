@@ -1,0 +1,383 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"properties": {
+"name": "Ulster",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.25223,
+41.87248
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Delaware",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.08281,
+42.13259
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Herkimer",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.94175,
+43.51988
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Otsego",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.11952,
+42.61802
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Sullivan",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.83477,
+41.70092
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Suffolk",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.26269,
+40.83285
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Orange",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.51895,
+41.37687
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Saratoga",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.86016,
+43.09149
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Dutchess",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.77374,
+41.77641
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Greene",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.31393,
+42.21885
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Fulton",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.41203,
+43.12101
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Albany",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.98123,
+42.55525
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Columbia",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.70249,
+42.13957
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Schoharie",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.44218,
+42.54893
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Rensselaer",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.50071,
+42.66807
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Putnam",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.74402,
+41.43791
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Washington",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.43258,
+43.38449
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Westchester",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.74276,
+41.21443
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Nassau",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.55804,
+40.74641
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Montgomery",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.31102,
+42.90711
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Rockland",
+"hv": true
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.21993,
+41.02481
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Schenectady",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.8876,
+42.88608
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kings",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.09621,
+40.72575
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Queens",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.72746,
+40.53213
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Bronx",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.01239,
+40.90315
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Richmond",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.97545,
+40.48992
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "New York",
+"hv": false
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.13544,
+40.81527
+]
+}
+}
+]
+}

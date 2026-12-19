@@ -1,0 +1,787 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Washington Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Washington",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.3505,
+43.45033
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Warren Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Warren",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.63993,
+43.31023
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Saratoga Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Saratoga",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.04482,
+43.29924
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Saratoga Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Saratoga",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.68179,
+43.2299
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Washington Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Washington",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.33051,
+43.17172
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Herkimer Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Herkimer",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.91326,
+43.13838
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Washington Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Washington",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.50525,
+43.09195
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Washington Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Washington",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.38963,
+43.02411
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Fulton Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Fulton",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.37212,
+43.00371
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Montgomery Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Montgomery",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.57335,
+42.90456
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Schenectady Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Schenectady",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.946,
+42.81633
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Otsego Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Otsego",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.75555,
+42.79544
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Lansingburgh Academy",
+"ten_plus": true,
+"academy": "Lansingburgh Academy",
+"county": "Rensselaer",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.67575,
+42.77297
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Albany Academy",
+"ten_plus": true,
+"academy": "Albany Academy",
+"county": "Albany",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.787,
+42.6458
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Otsego Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Otsego",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.96544,
+42.64293
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Columbia Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Columbia",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.39679,
+42.46411
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Greenville Academy",
+"ten_plus": false,
+"academy": "Greenville Academy",
+"county": "Greene",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.02279,
+42.41607
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kinderhook Academy",
+"ten_plus": true,
+"academy": "Kinderhook Academy",
+"county": "Columbia",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.70027,
+42.39735
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Columbia Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Columbia",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.59135,
+42.36299
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Spencertown Academy",
+"ten_plus": false,
+"academy": "Spencertown Academy",
+"county": "Columbia",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.5459,
+42.32447
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Delaware Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Delaware",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.91303,
+42.27118
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Hudson Academy",
+"ten_plus": true,
+"academy": "Hudson Academy",
+"county": "Columbia",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.77843,
+42.24548
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Red Hook Academy",
+"ten_plus": true,
+"academy": "Red Hook Academy",
+"county": "Dutchess",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.84583,
+42.02518
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kingston Academy",
+"ten_plus": false,
+"academy": "Kingston Academy",
+"county": "Ulster",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.02128,
+41.93347
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kingston Academy",
+"ten_plus": true,
+"academy": "Kingston Academy",
+"county": "Ulster",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.0146,
+41.9321
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Amenia Academy",
+"ten_plus": false,
+"academy": "Amenia Academy",
+"county": "Dutchess",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.55545,
+41.85156
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Sullivan Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Sullivan",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.74783,
+41.80053
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Dutchess County Academy",
+"ten_plus": true,
+"academy": "Dutchess County Academy",
+"county": "Dutchess",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.92519,
+41.69873
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Montgomery Academy",
+"ten_plus": true,
+"academy": "Montgomery Academy",
+"county": "Orange",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.23668,
+41.52601
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Newburgh Academy",
+"ten_plus": false,
+"academy": "Newburgh Academy",
+"county": "Dutchess",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.97952,
+41.50012
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Newburgh Academy",
+"ten_plus": true,
+"academy": "Newburgh Academy",
+"county": "Orange",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.01078,
+41.49982
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Putnam Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Putnam",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.95479,
+41.42006
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Farmers' Hall Academy",
+"ten_plus": false,
+"academy": "Farmers' Hall Academy",
+"county": "Orange",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.32381,
+41.40266
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Putnam Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Putnam",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.96255,
+41.39164
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "North Salem Academy",
+"ten_plus": true,
+"academy": "North Salem Academy",
+"county": "Westchester",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.59713,
+41.32946
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Mount Pleasant Academy",
+"ten_plus": true,
+"academy": "Mount Pleasant Academy",
+"county": "Westchester",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.86509,
+41.1574
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "White Plains Academy",
+"ten_plus": false,
+"academy": "White Plains Academy",
+"county": "Westchester",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.76334,
+41.03393
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Suffolk Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Suffolk",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-72.29169,
+40.99607
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Suffolk Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Suffolk",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-72.19052,
+40.95828
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Nassau Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Nassau",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.52748,
+40.87227
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (New York Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "New York",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.94745,
+40.84003
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Queens Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Queens",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.83248,
+40.76933
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (New York Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "New York",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.97628,
+40.75808
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Nassau Co.)",
+"ten_plus": false,
+"academy": "",
+"county": "Nassau",
+"symbol": "Historic Sites"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.6208,
+40.70608
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Queens Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Queens",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.79734,
+40.70294
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Historic site (Kings Co.)",
+"ten_plus": true,
+"academy": "",
+"county": "Kings",
+"symbol": "Historic Sites 10+ Consecutive Years of Data"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.95837,
+40.64932
+]
+}
+}
+]
+}

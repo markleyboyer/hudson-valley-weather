@@ -1,0 +1,740 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"properties": {
+"name": "Andes",
+"stid": "ANDE",
+"county": "Delaware"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.80139,
+42.18227
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Beacon",
+"stid": "BEAC",
+"county": "Dutchess"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.94527,
+41.52875
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Brooklyn",
+"stid": "BKLN",
+"county": "Kings"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.953678,
+40.631762
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Brewster",
+"stid": "BREW",
+"county": "Putnam"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.57642,
+41.43993
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Bronx",
+"stid": "BRON",
+"county": "Bronx"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.893522,
+40.872481
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Ballston Spa",
+"stid": "BSPA",
+"county": "Saratoga"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.87498,
+43.0228
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Claryville",
+"stid": "CLAR",
+"county": "Ulster"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.5171,
+41.9792
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Cobleskill",
+"stid": "COBL",
+"county": "Schoharie"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.507967,
+42.676267
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Cold Brook",
+"stid": "COLD",
+"county": "Herkimer"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.978778,
+43.261268
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Copake",
+"stid": "COPA",
+"county": "Columbia"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.51988,
+42.13659
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Dover Plains",
+"stid": "DOVE",
+"county": "Dutchess"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.57542,
+41.77367
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Duanesburg",
+"stid": "DUAN",
+"county": "Schenectady"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.17361,
+42.80319
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Edinburg",
+"stid": "EDIN",
+"county": "Saratoga"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.11293,
+43.22819
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Eldred",
+"stid": "ELDR",
+"county": "Sullivan"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.87992,
+41.53961
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Glens Falls",
+"stid": "GFAL",
+"county": "Warren"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.60202,
+43.34087
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Harpersfield",
+"stid": "HARP",
+"county": "Delaware"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.69849,
+42.4728
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Herkimer",
+"stid": "HERK",
+"county": "Herkimer"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.00957,
+43.03662
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "High Falls",
+"stid": "HFAL",
+"county": "Ulster"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.12312,
+41.7988
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Johnstown",
+"stid": "JOHN",
+"county": "Montgomery"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.301767,
+42.984283
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Kinderhook",
+"stid": "KIND",
+"county": "Columbia"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.71557,
+42.41001
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Laurens",
+"stid": "LAUR",
+"county": "Otsego"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.1369,
+42.52526
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Manhattan",
+"stid": "MANH",
+"county": "New York"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.964482,
+40.767544
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Medusa",
+"stid": "MEDU",
+"county": "Albany"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.16541,
+42.46869
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "North Branch",
+"stid": "NBRA",
+"county": "Sullivan"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.99689,
+41.82792
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Oppenheim",
+"stid": "OPPE",
+"county": "Fulton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.665437,
+43.0626
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Otisville",
+"stid": "OTIS",
+"county": "Orange"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.50368,
+41.48249
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Piseco",
+"stid": "PISE",
+"county": "Hamilton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.50432,
+43.46474
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Queens",
+"stid": "QUEE",
+"county": "Queens"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.815856,
+40.734335
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Red Hook",
+"stid": "REDH",
+"county": "Dutchess"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.88391,
+42.00168
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Roxbury",
+"stid": "ROXB",
+"county": "Delaware"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.46746,
+42.32964
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Schaghticoke",
+"stid": "SCHA",
+"county": "Rensselaer"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.61405,
+42.89697
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Schodack",
+"stid": "SCHO",
+"county": "Rensselaer"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.68584,
+42.50631
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Schuylerville",
+"stid": "SCHU",
+"county": "Saratoga"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.578284,
+43.116996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Somers",
+"stid": "SOME",
+"county": "Westchester"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.76711,
+41.31037
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Southold",
+"stid": "SOUT",
+"county": "Suffolk"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-72.465864,
+41.040081
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Sprakers",
+"stid": "SPRA",
+"county": "Montgomery"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.50859,
+42.87427
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Springfield",
+"stid": "SPRI",
+"county": "Otsego"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.88961,
+42.84315
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Staten Island",
+"stid": "STAT",
+"county": "Richmond"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.148499,
+40.604014
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Stephentown",
+"stid": "STEP",
+"county": "Rensselaer"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.35906,
+42.5262
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Stony Brook",
+"stid": "STON",
+"county": "Suffolk"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.13168,
+40.91912
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Suffern",
+"stid": "SUFF",
+"county": "Rockland"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.08987,
+41.13038
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Tannersville",
+"stid": "TANN",
+"county": "Greene"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.11343,
+42.17071
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Voorheesville",
+"stid": "VOOR",
+"county": "Albany"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.97562,
+42.65242
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Wallkill",
+"stid": "WALL",
+"county": "Ulster"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.1537,
+41.63409
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Walton",
+"stid": "WALT",
+"county": "Delaware"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.17879,
+42.2395
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Wantagh",
+"stid": "WANT",
+"county": "Nassau"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.50616,
+40.6551
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Warwick",
+"stid": "WARW",
+"county": "Orange"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.39056,
+41.24036
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Woodbourne",
+"stid": "WBOU",
+"county": "Sullivan"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.58833,
+41.74505
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"name": "Whitehall",
+"stid": "WHIT",
+"county": "Washington"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-73.423071,
+43.485073
+]
+}
+}
+]
+}

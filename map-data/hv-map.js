@@ -1,78 +1,91 @@
-/* Map of the Hudson Valley academies (and optional NYS Mesonet stations) for the reviewer browser.
+/* Hudson Valley historical and Mesonet sites map, styled after the reference map
+ * ("Hudson Valley Historical and Mesonet Sites Map.pdf"). Its layers live in map-data/hv-gis/ and are
+ * rebuilt from that PDF by scripts/hv_map_from_pdf.py; the same layers make up the RustGIS project
+ * hv-gis/hudson-valley-sites.rgis. The shaded relief (relief.jpg) comes from scripts/hv_relief.py.
+ *
  * Expects Leaflet on the page, window.HV_ACADEMIES (from build_hudson_valley.py) and a #hvMap element.
  * Options on the element: data-base (folder holding the map data, default "map-data/"),
  * data-click="filter" to filter the browser table when an academy is clicked, data-static to
- * disable interaction (for printing). */
+ * disable interaction (for printing), data-fit="aoi" to show the reference map's whole frame. */
 (function () {
   const el = document.getElementById('hvMap');
-  if (!el || !window.L || !window.HV_ACADEMIES) return;
-  const base = el.dataset.base || 'map-data/';
+  if (!el || !window.L) return;
+  const base = (el.dataset.base || 'map-data/') + 'hv-gis/';
   const isStatic = el.hasAttribute('data-static');
   const map = L.map(el, {
-    scrollWheelZoom: false, zoomSnap: 0.25,
-    zoomControl: !isStatic, dragging: !isStatic, doubleClickZoom: !isStatic, attributionControl: true,
+    scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true,
+    zoomControl: !isStatic, dragging: !isStatic, doubleClickZoom: !isStatic,
   });
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 13,
-    attribution: 'Base map &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors &bull; Stations: NYS Mesonet &bull; Counties: US Census',
-  }).addTo(map);
-  map.fitBounds([[40.95, -74.75], [42.95, -73.3]]);
+  map.attributionControl.setPrefix(false).addAttribution('Relief: AWS Terrain Tiles (USGS 3DEP, SRTM) &bull; Stations: NYS Mesonet &bull; Counties: US Census &bull; Sites: reference map');
+  // The reference map's frame (aoi.json) for printing; the land in it for the browser's wide map
+  if (el.dataset.fit === 'aoi') map.fitBounds([[40.109, -75.1667], [43.516, -71.6305]]);
+  else map.fitBounds([[40.5, -75.05], [43.5, -71.85]]);
 
-  const accent = '#8a3b12', meso = '#2e5e9e';
-  map.createPane('academies').style.zIndex = 650;  // academies draw above the Mesonet dots
-  const layers = { counties: L.layerGroup().addTo(map), radius: L.layerGroup(), mesonet: L.layerGroup(), academies: L.layerGroup().addTo(map) };
+  // The browser's own palette: warm paper, brown for historic sites, blue for the Mesonet
+  const ACCENT = '#8a3b12', MESO = '#2e5e9e', INK = '#6b5e45';
+  [['relief', 150], ['fills', 300], ['lines', 400], ['outline', 450], ['mesonet', 600], ['sites', 650], ['labels', 660]]
+    .forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
+  map.getPane('labels').style.pointerEvents = 'none';
+  const layers = {
+    relief: L.layerGroup().addTo(map), counties: L.layerGroup().addTo(map), outline: L.layerGroup().addTo(map),
+    mesonet: L.layerGroup().addTo(map), sites: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map),
+    radius: L.layerGroup(),
+  };
+  const get = f => fetch(base + f).then(r => r.json());
 
-  fetch(base + 'ny_counties.geojson').then(r => r.json()).then(gj => {
-    L.geoJSON(gj, {
-      interactive: false,
-      style: f => f.properties.hv
-        ? { color: '#6b5e45', weight: 1.2, fillColor: '#e8dcc0', fillOpacity: 0.45 }
-        : { color: '#b9b0a0', weight: 0.6, fillOpacity: 0 },
-    }).addTo(layers.counties);
-    // County names placed by hand so they stay clear of the academy labels
-    const COUNTY_LABELS = {
-      Albany: [42.56, -74.06], Rensselaer: [42.70, -73.45], Greene: [42.25, -74.20], Columbia: [42.17, -73.60],
-      Ulster: [41.90, -74.38], Dutchess: [41.83, -73.70], Orange: [41.36, -74.52], Putnam: [41.43, -73.72],
-      Rockland: [41.16, -74.08], Westchester: [41.24, -73.70],
-    };
-    Object.entries(COUNTY_LABELS).forEach(([name, ll]) =>
-      L.marker(ll, { interactive: false, icon: L.divIcon({ className: 'hv-county-label', html: name, iconSize: null }) })
-        .addTo(layers.counties));
+  // Shaded relief, pre-rendered by scripts/hv_relief.py (Web Mercator, tile-aligned)
+  get('relief.json').then(r => {
+    const [w, s, e, n] = r.bounds_lonlat;
+    L.imageOverlay(base + 'relief.jpg', [[s, w], [n, e]], { pane: 'relief', interactive: false }).addTo(layers.relief);
   }).catch(() => {});
+  get('ny_counties.geojson').then(gj => L.geoJSON(gj, {
+    pane: 'lines', interactive: false, style: { color: '#b9b0a0', weight: 0.6, fill: false },
+  }).addTo(layers.counties)).catch(() => {});
+  get('hv_counties.geojson').then(gj => L.geoJSON(gj, {
+    pane: 'fills', interactive: false, style: { color: INK, weight: 0.9, opacity: 0.8, fillColor: '#e8dcc0', fillOpacity: 0.35 },
+  }).addTo(layers.outline)).catch(() => {});
+  get('hudson_valley.geojson').then(gj => L.geoJSON(gj, {
+    pane: 'outline', interactive: false, style: { color: INK, weight: 2, fill: false },
+  }).addTo(layers.outline)).catch(() => {});
+  get('county_labels.geojson').then(gj => gj.features.forEach(f => {
+    const [lon, lat] = f.geometry.coordinates;
+    L.marker([lat, lon], { pane: 'labels', interactive: false,
+      icon: L.divIcon({ className: 'hv-county-label', html: f.properties.name, iconSize: null }) }).addTo(layers.labels);
+  })).catch(() => {});
+  get('mesonet_sites.geojson').then(gj => gj.features.forEach(f => {
+    const [lon, lat] = f.geometry.coordinates, p = f.properties;
+    L.circleMarker([lat, lon], { pane: 'mesonet', radius: 3.5, color: '#fff', weight: 1, fillColor: MESO, fillOpacity: 0.95 })
+      .bindTooltip(`NYS Mesonet: ${p.name}${p.county ? ` (${p.county} County)` : ''}`).addTo(layers.mesonet);
+  })).catch(() => {});
 
-  fetch(base + 'nysm_stations.json').then(r => r.json()).then(st => {
-    st.forEach(s => L.circleMarker([s.lat, s.lon], { radius: 4, color: '#fff', weight: 1, fillColor: meso, fillOpacity: 0.95 })
-      .bindTooltip(`NYS Mesonet: ${s.name} (${s.county} County)`).addTo(layers.mesonet));
-  }).catch(() => {});
+  const academies = Object.fromEntries((window.HV_ACADEMIES || []).map(a => [a.name, a]));
+  get('historic_sites.geojson').then(gj => gj.features
+    .sort((x, y) => x.properties.ten_plus - y.properties.ten_plus)   // larger dots on top
+    .forEach(f => {
+      const [lon, lat] = f.geometry.coordinates, p = f.properties;
+      const m = L.circleMarker([lat, lon], { pane: 'sites', radius: p.ten_plus ? 7 : 4.5, color: '#fff',
+        weight: p.ten_plus ? 1.5 : 1, fillColor: ACCENT, fillOpacity: 0.92 }).addTo(layers.sites);
+      const a = academies[p.academy];
+      m.bindTooltip(a
+        ? `<b>${a.name}</b><br>${a.town}, ${a.county} County<br>${a.pages.toLocaleString()} pages, ${a.first}&ndash;${a.last}`
+          + (p.ten_plus ? '<br>10+ consecutive years of data' : '')
+        : `<b>${p.name}</b>${p.ten_plus ? '<br>10+ consecutive years of data' : ''}`, { direction: 'top' });
+      if (a) {
+        L.circle([a.lat, a.lon], { radius: 30000, color: ACCENT, weight: 0.8, fillColor: ACCENT, fillOpacity: 0.06, interactive: false })
+          .addTo(layers.radius);
+        if (el.dataset.click === 'filter') {
+          m.on('click', () => {
+            const s = document.getElementById('search');
+            if (!s) return;
+            s.value = a.name;
+            if (typeof applyFilters === 'function') applyFilters();
+            document.getElementById('mainTable')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
+    })).catch(() => {});
 
-  window.HV_ACADEMIES.forEach(a => {
-    L.circle([a.lat, a.lon], { radius: 30000, color: accent, weight: 0.8, fillColor: accent, fillOpacity: 0.06, interactive: false })
-      .addTo(layers.radius);
-    const r = 4 + Math.sqrt(a.pages) / 3.2;
-    const m = L.circleMarker([a.lat, a.lon], {
-      pane: 'academies', radius: r, color: '#fff', weight: 1.5, fillColor: accent, fillOpacity: 0.9,
-    }).addTo(layers.academies);
-    m.bindTooltip(`<b>${a.name}</b><br>${a.town}, ${a.county} County<br>${a.pages.toLocaleString()} pages, ${a.first}&ndash;${a.last}`,
-      { direction: 'top' });
-    if (a.label) {
-      const left = a.side === 'left';
-      L.marker([a.lat, a.lon], { interactive: false, icon: L.divIcon({
-        className: 'hv-acad-label' + (left ? ' left' : ''), html: '<span>' + a.short + '</span>', iconSize: null,
-        iconAnchor: left ? [r + 3, 7] : [-(r + 3), 7] }) })
-        .addTo(layers.academies);
-    }
-    if (el.dataset.click === 'filter') {
-      m.on('click', () => {
-        const s = document.getElementById('search');
-        if (!s) return;
-        s.value = a.name;
-        if (typeof applyFilters === 'function') applyFilters();
-        document.getElementById('mainTable')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    }
-  });
-
-  // Toggles: <input type="checkbox" data-layer="mesonet|radius">
+  // Toggles: <input type="checkbox" data-layer="relief|mesonet|radius|...">
   document.querySelectorAll('input[data-layer]').forEach(cb => {
     const apply = () => { const l = layers[cb.dataset.layer]; if (cb.checked) l.addTo(map); else map.removeLayer(l); };
     cb.addEventListener('change', apply);
