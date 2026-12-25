@@ -25,7 +25,7 @@
   <rect width="1600" height="960" fill="#f5f0e8"/>
 
   <text x="60" y="78" class="title">How the AI transcription works</text>
-  <text x="60" y="116" class="subtitle">Handwritten academy weather reports become checked, research-ready data, and people only look where it matters.</text>
+  <text x="60" y="116" class="subtitle">Handwritten Hudson Valley weather reports become checked, research-ready data, and people only look where it matters.</text>
 
   <!-- Stage boxes: x = 60, 360, 660, 960, 1260 ; width 280 -->
   <!-- 1. Scan + survey -->
@@ -54,8 +54,8 @@
   <text x="84" y="470" class="body">A quick AI pass reads</text>
   <text x="84" y="494" class="body">the page type, month,</text>
   <text x="84" y="518" class="body">year and orientation,</text>
-  <text x="84" y="542" class="body">and matches pages</text>
-  <text x="84" y="566" class="body">to months.</text>
+  <text x="84" y="542" class="body">so the weather tables</text>
+  <text x="84" y="566" class="body">can be picked out.</text>
 
   <!-- 2. Two readers -->
   <rect x="360" y="160" width="280" height="430" rx="14" class="box"/>
@@ -63,33 +63,32 @@
   <text x="384" y="230" class="head">Two independent</text>
   <text x="384" y="258" class="head">AI readers</text>
   <rect x="384" y="284" width="232" height="58" rx="8" fill="#e2ebf7" stroke="#2e5e9e" stroke-width="1.5"/>
-  <text x="500" y="320" text-anchor="middle" class="body">Reader A (Claude)</text>
+  <text x="500" y="320" text-anchor="middle" class="body">LLM A</text>
   <rect x="384" y="356" width="232" height="58" rx="8" fill="#e3f2e7" stroke="#2f7d4a" stroke-width="1.5"/>
-  <text x="500" y="392" text-anchor="middle" class="body">Reader B (Gemini)</text>
-  <text x="384" y="452" class="body">Each transcribes every</text>
-  <text x="384" y="476" class="body">cell of the month: three</text>
-  <text x="384" y="500" class="body">temperatures, mean, wind,</text>
-  <text x="384" y="524" class="body">weather and rain.</text>
-  <text x="384" y="560" class="small">About 95% of cells right</text>
-  <text x="384" y="580" class="small">from either reader alone.</text>
+  <text x="500" y="392" text-anchor="middle" class="body">LLM B</text>
+  <text x="384" y="448" class="body">Each reads every cell of</text>
+  <text x="384" y="472" class="body">the month, then checks</text>
+  <text x="384" y="496" class="body">itself against the</text>
+  <text x="384" y="520" class="body">observer's arithmetic.</text>
+  <text x="384" y="556" class="small">At Albany: 99.4% and 98.6%</text>
+  <text x="384" y="576" class="small">of cells right.</text>
 
   <!-- 3. Checks -->
   <rect x="660" y="160" width="280" height="430" rx="14" class="box"/>
   <text x="684" y="196" class="step">STEP 3</text>
   <text x="684" y="230" class="head">Automatic checks</text>
   <text x="684" y="270" class="body" font-weight="bold">Do the readers agree?</text>
-  <text x="684" y="294" class="small">96% of cells; those are</text>
-  <text x="684" y="314" class="small">98% correct.</text>
+  <text x="684" y="294" class="small">At Albany, on 99% of cells;</text>
+  <text x="684" y="314" class="small">those are 99.4% correct.</text>
   <text x="684" y="352" class="body" font-weight="bold">Does the observer's</text>
-  <text x="684" y="376" class="body" font-weight="bold">arithmetic balance?</text>
-  <text x="684" y="400" class="small">Every daily mean was written</text>
-  <text x="684" y="420" class="small">by hand. When it doesn't fit</text>
-  <text x="684" y="440" class="small">the readings, the AI re-reads</text>
-  <text x="684" y="460" class="small">just those cells.</text>
-  <text x="684" y="498" class="body" font-weight="bold">Known confusions</text>
-  <text x="684" y="522" class="small">Shared mistakes (an 8 drawn</text>
-  <text x="684" y="542" class="small">like a 0) are swept for</text>
-  <text x="684" y="562" class="small">and flagged.</text>
+  <text x="684" y="376" class="body" font-weight="bold">arithmetic settle it?</text>
+  <text x="684" y="400" class="small">If only one reading fits the</text>
+  <text x="684" y="420" class="small">written daily mean, that</text>
+  <text x="684" y="440" class="small">reading is used.</text>
+  <text x="684" y="478" class="body" font-weight="bold">Do both look wrong?</text>
+  <text x="684" y="502" class="small">If the readers agree but the</text>
+  <text x="684" y="522" class="small">sum still fails, the whole</text>
+  <text x="684" y="542" class="small">day goes to a person.</text>
 
   <!-- 4. People -->
   <rect x="960" y="160" width="280" height="430" rx="14" class="box"/>
@@ -113,7 +112,7 @@
   <text x="984" y="476" class="body">beside each doubtful</text>
   <text x="984" y="500" class="body">value; one keystroke</text>
   <text x="984" y="524" class="body">picks the right reading.</text>
-  <text x="984" y="560" class="small">About 3–4% of cells need</text>
+  <text x="984" y="560" class="small">About 1% of cells need</text>
   <text x="984" y="580" class="small">a person.</text>
 
   <!-- 5. Output -->
@@ -140,9 +139,9 @@
   <!-- worked example band -->
   <rect x="60" y="630" width="1480" height="150" rx="14" fill="#fffdf8" stroke="#c8bfa8" stroke-width="2"/>
   <text x="90" y="672" class="head">Example: the observer's own arithmetic catches a misread digit</text>
-  <text x="90" y="712" class="body">Albany, January 6, 1833. Both AI readers read the morning and evening temperatures as <tspan class="mono" font-weight="bold">40</tspan>; the observer wrote a daily mean of <tspan class="mono" font-weight="bold">48.00</tspan>.</text>
+  <text x="90" y="712" class="body">Albany, January 6, 1833. In an early test, both AI readers read the morning and evening temperatures as <tspan class="mono" font-weight="bold">40</tspan>; the observer wrote a daily mean of <tspan class="mono" font-weight="bold">48.00</tspan>.</text>
   <text x="90" y="742" class="body">The Albany formula — (morning + 2 × afternoon + 2 × evening + next morning) ÷ 6 — balances only if both readings are <tspan class="mono" font-weight="bold">48</tspan>.</text>
-  <text x="90" y="768" class="small">This hand writes 8 as a 0 with a small hook. The check flags it; the scan confirms it; the hand-proofed record agrees.</text>
+  <text x="90" y="768" class="small">This hand writes 8 as a 0 with a small hook. The check flagged it; the scan confirms it; the hand-proofed record agrees.</text>
 
   <!-- footer facts -->
   <g>
@@ -150,16 +149,16 @@
     <text x="60" y="872" class="small">hand-proofed Albany months</text>
     <text x="60" y="892" class="small">(1827–1849) used to measure accuracy</text>
 
-    <text x="440" y="842" class="big" fill="#2f7d4a">157 of 158</text>
-    <text x="440" y="872" class="small">automatic arithmetic fixes</text>
-    <text x="440" y="892" class="small">matched the proofed record</text>
+    <text x="440" y="842" class="big" fill="#2f7d4a">99.4%</text>
+    <text x="440" y="872" class="small">of cells right for LLM A, on</text>
+    <text x="440" y="892" class="small">116 Albany months kept for the final test</text>
 
-    <text x="820" y="842" class="big" fill="#c27c0e">3–4%</text>
-    <text x="820" y="872" class="small">of cells sent to a person;</text>
-    <text x="820" y="892" class="small">the rest are accepted</text>
+    <text x="820" y="842" class="big" fill="#c27c0e">132 of 136</text>
+    <text x="820" y="872" class="small">disagreements settled by arithmetic</text>
+    <text x="820" y="892" class="small">matched the proofed record</text>
 
-    <text x="1200" y="842" class="big" fill="#3d3020">Cents</text>
-    <text x="1200" y="872" class="small">per page in AI costs, so the</text>
-    <text x="1200" y="892" class="small">whole archive is within reach</text>
+    <text x="1200" y="842" class="big" fill="#3d3020">11 cents</text>
+    <text x="1200" y="872" class="small">a page in AI costs for both readers,</text>
+    <text x="1200" y="892" class="small">so every Hudson Valley table is in reach</text>
   </g>
 </svg>

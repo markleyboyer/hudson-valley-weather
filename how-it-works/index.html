@@ -19,6 +19,12 @@
   p, li { font-size: 1rem; max-width: 760px; }
   ul { padding-left: 1.2em; }
   li + li { margin-top: 6px; }
+  h2 + p, table + p { margin-top: 8px; }
+  ul + p.note { margin-top: 18px; }
+  table { border-collapse: collapse; margin: 10px 0; font-size: 0.95rem; }
+  th, td { padding: 5px 18px 5px 0; text-align: right; border-bottom: 1px solid #d9d0bb; vertical-align: bottom; }
+  th { font-weight: normal; }
+  th:first-child, td:first-child { text-align: left; }
   .note { font-size: 0.9rem; color: #6b5e45; }
   a { color: #3d3020; }
 </style>
@@ -30,33 +36,70 @@
 </header>
 <main>
   <figure>
-    <img src="ai-transcription-pipeline.svg" alt="Five steps: each page is surveyed; two independent AI readers transcribe it; automatic checks compare the readers and the observer's own arithmetic; people review only the doubtful cells; the result is checked daily climate data.">
+    <img src="ai-transcription-pipeline.svg" alt="Five steps: each page is surveyed; two independent AI readers transcribe it and check themselves against the observer's arithmetic; automatic checks compare the two readings; people review only the doubtful cells; the result is checked daily climate data.">
     <figcaption>Download: <a href="ai-transcription-pipeline.svg">SVG</a> &bull; <a href="ai-transcription-pipeline.png">PNG</a></figcaption>
   </figure>
 
-  <h2>Why this works for these records</h2>
+  <h2>Where the work stands <span class="note">(December 2026)</span></h2>
   <ul>
-    <li><b>Accuracy is measured, not assumed.</b> Every result is scored cell by cell against 263 months
-      of the Albany Academy record (1827&ndash;1849) that were transcribed and proofread by hand.</li>
-    <li><b>The observers check our work.</b> Each daily mean was computed and written by the observer.
-      When a transcribed reading doesn&rsquo;t fit the observer&rsquo;s own arithmetic, the AI looks again at
-      just those cells. In the hand-proofed record the arithmetic balances on 99% of days, so a mismatch
-      almost always means a misread digit.</li>
-    <li><b>Two readers are better than one.</b> Two different AI systems read each page independently.
-      Where they agree (about 96% of cells) they are right about 98% of the time; where they disagree,
-      a person decides.</li>
-    <li><b>People spend their time where it counts.</b> About 3&ndash;4% of cells go to a reviewer, who
-      sees the handwriting beside each doubtful value. Repeated confusions, like this hand&rsquo;s 8s
-      that look like 0s, can be corrected in batches.</li>
-    <li><b>It is affordable at scale.</b> The AI costs are a few cents per page, so the full record of
-      daily sheets can be transcribed, not just a sample.</li>
+    <li><b>The method has been chosen and tested.</b> We compared four AI models and five sets of
+      instructions, then ran the two we chose on 116 months of Albany records that had played no
+      part in the choice.</li>
+    <li><b>We are trying it beyond Albany.</b> Both readers have transcribed 37 scans from two more
+      Hudson Valley academies: Newburgh (1827) and North Salem (1849).</li>
+    <li><b>People are starting to check those pages.</b> The project team now has a shared review website,
+      where each decision is recorded with a name and a time, and any change can be undone.</li>
+    <li><b>Next comes the full run.</b> Once this trial is finished, the same method will be used on the
+      Hudson Valley&rsquo;s roughly 2,900 monthly tables from 1826 to 1849, from 14 academies.</li>
   </ul>
 
-  <h2>Current results</h2>
-  <p>On 42 held-back Albany months, a single AI reader got about 95% of cells right. Re-reading the
-    cells where the observer&rsquo;s arithmetic fails raised temperature accuracy to about 97&ndash;98% on a
-    separate set of 20 months; confirming that figure on the held-back months is the next step.
-    Automatic corrections from the arithmetic matched the hand-proofed record in 157 of 158 cases.</p>
+  <h2>Why this works for these records</h2>
+  <ul>
+    <li><b>Accuracy is measured, not assumed.</b> Results are scored cell by cell against the Albany
+      Academy record: 263 months (1827&ndash;1849) transcribed and proofread by hand.</li>
+    <li><b>The observers check our work.</b> Each daily mean was worked out and written down by the
+      observer. The AI readers are taught the observers&rsquo; formula and look again when a reading
+      doesn&rsquo;t fit it, but are told to keep what the ink shows. In the hand-proofed record the
+      arithmetic balances on 99% of days, so a mismatch usually means a misread digit.</li>
+    <li><b>Two readers are better than one.</b> Two large language models (LLMs) from different companies
+      read each page independently. At Albany they agree on about 99% of cells, and where they agree
+      they are right 99.4% of the time. Where they disagree, the arithmetic settles it or a person
+      decides.</li>
+    <li><b>People spend their time where it counts.</b> A reviewer sees the handwriting beside each
+      doubtful value, about 2 items a page. Reviewers aren&rsquo;t told which LLM gave which reading.
+      Similar doubts, such as 3 or 8, can be checked together.</li>
+    <li><b>It is affordable at scale.</b> Both readings together cost about 11 cents a page.</li>
+  </ul>
+
+  <h2>Results so far</h2>
+  <p>On the 116 Albany months kept for the final test:</p>
+  <table>
+    <tr><th>Share of cells right</th><th>LLM A</th><th>LLM B</th></tr>
+    <tr><td>All cells</td><td><b>99.4%</b></td><td><b>98.6%</b></td></tr>
+    <tr><td>Temperatures</td><td>99.6%</td><td>98.4%</td></tr>
+    <tr><td>Daily means</td><td>99.5%</td><td>99.1%</td></tr>
+    <tr><td>Wind</td><td>99.4%</td><td>99.2%</td></tr>
+    <tr><td>Weather</td><td>99.2%</td><td>98.6%</td></tr>
+    <tr><td>Rain</td><td>98.7%</td><td>97.2%</td></tr>
+  </table>
+  <p>In October, the best single reader got about 95% of cells right on an earlier set of Albany months.
+    When the two readers disagreed and only one reading fitted the arithmetic, that reading matched the
+    hand-proofed record in 132 of 136 cases.</p>
+
+  <h2>What we don&rsquo;t know yet</h2>
+  <ul>
+    <li><b>Accuracy beyond Albany.</b> Only Albany has a hand-proofed record to score against. Elsewhere
+      we rely on indirect signs, and at Newburgh and North Salem these are good: the two readers agree on
+      more than 99% of cells, and the arithmetic balances on about 96&ndash;97% of days. For North Salem,
+      63 of 65 monthly figures also match those Franklin B. Hough printed in 1855.</li>
+    <li><b>Harder handwriting.</b> The current readers haven&rsquo;t yet been tried at the other 11
+      academies. An earlier LLM struggled with sample pages from Lansingburgh and Montgomery, so some
+      academies may need more checking by people.</li>
+    <li><b>Mistakes both readers share.</b> A few errors look the same to both and pass every check. We
+      plan a second, independent check of 5% of pages to measure how many remain.</li>
+    <li><b>Handwritten notes.</b> Remarks on first flowers, frosts and storms are a separate problem.
+      So far we have only run a small pilot.</li>
+  </ul>
   <p class="note">The output is the transcription of what the observers wrote. Questions about how
     historical instruments and sites compare with modern ones are handled separately, in the climate
     analysis.</p>
