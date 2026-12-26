@@ -81,10 +81,11 @@
           .addTo(layers.radius);
         if (el.dataset.click === 'filter') {
           m.on('click', () => {
-            const s = document.getElementById('search');
-            if (!s) return;
-            s.value = a.name;
-            if (typeof applyFilters === 'function') applyFilters();
+            const s = document.getElementById('academyFilter');
+            const opt = s && [...s.options].find(o => o.value.startsWith(a.name + ' ('));
+            if (!opt) return;
+            s.value = opt.value;
+            s.dispatchEvent(new Event('change'));
             document.getElementById('mainTable')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
         }
