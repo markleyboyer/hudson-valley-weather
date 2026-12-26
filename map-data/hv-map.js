@@ -17,15 +17,16 @@
     zoomControl: !isStatic, dragging: !isStatic, doubleClickZoom: !isStatic,
   });
   map.attributionControl.setPrefix(false).addAttribution('Relief: AWS Terrain Tiles (USGS 3DEP, SRTM) &bull; Stations: NYS Mesonet &bull; Counties: US Census &bull; Sites: reference map');
-  // The reference map's frame (aoi.json) for printing; the land in it for the browser's wide map
+  // The reference map's frame (aoi.json) for printing; the ten Hudson Valley counties for the browser
   if (el.dataset.fit === 'aoi') map.fitBounds([[40.109, -75.1667], [43.516, -71.6305]]);
-  else map.fitBounds([[40.5, -75.05], [43.5, -71.85]]);
+  else map.fitBounds([[40.88, -74.78], [42.94, -73.27]], { padding: [4, 4] });
 
   // The browser's own palette: warm paper, brown for historic sites, blue for the Mesonet
   const ACCENT = '#8a3b12', MESO = '#2e5e9e', INK = '#6b5e45';
   [['relief', 150], ['fills', 300], ['lines', 400], ['outline', 450], ['mesonet', 600], ['sites', 650], ['labels', 660]]
     .forEach(([n, z]) => { map.createPane(n).style.zIndex = z; });
   map.getPane('labels').style.pointerEvents = 'none';
+  map.getPane('tooltipPane').style.zIndex = 680;   // Leaflet's default, 650, is level with the dots and under the labels
   const layers = {
     relief: L.layerGroup().addTo(map), counties: L.layerGroup().addTo(map), outline: L.layerGroup().addTo(map),
     mesonet: L.layerGroup().addTo(map), sites: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map),
@@ -70,6 +71,11 @@
         ? `<b>${a.name}</b><br>${a.town}, ${a.county} County<br>${a.pages.toLocaleString()} pages, ${a.first}&ndash;${a.last}`
           + (p.ten_plus ? '<br>10+ consecutive years of data' : '')
         : `<b>${p.name}</b>${p.ten_plus ? '<br>10+ consecutive years of data' : ''}`, { direction: 'top' });
+      // Near the top edge there is no room above the dot, so open below it
+      m.on('tooltipopen', ev => {
+        ev.tooltip.options.direction = map.latLngToContainerPoint(m.getLatLng()).y < 100 ? 'bottom' : 'top';
+        ev.tooltip.update();
+      });
       if (a) {
         L.circle([a.lat, a.lon], { radius: 30000, color: ACCENT, weight: 0.8, fillColor: ACCENT, fillOpacity: 0.06, interactive: false })
           .addTo(layers.radius);
