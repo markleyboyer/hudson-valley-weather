@@ -47,10 +47,6 @@
   .thumb-img-wrap { position: relative; width: 90px; height: 70px; overflow: hidden; cursor: pointer; border: 1px solid #c8bfa8; border-radius: 3px; background: #e0d9cc; flex-shrink: 0; }
   .thumb-img-wrap img { position: absolute; top: 50%; left: 50%; transform-origin: center; transform: translate(-50%,-50%); width: 90px; height: 70px; object-fit: cover; }
   .thumb-img-wrap:hover img { opacity: 0.88; }
-  .thumb-btns { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 3px; padding: 3px; background: rgba(0,0,0,0.55); opacity: 0; transition: opacity 0.15s; }
-  .thumb-img-wrap:hover .thumb-btns { opacity: 1; }
-  .rot-btn { padding: 2px 6px; background: rgba(255,255,255,0.92); border: none; border-radius: 2px; cursor: pointer; font-size: 1rem; line-height: 1; color: #2c2416; }
-  .rot-btn:hover { background: white; }
   .thumb-label { font-size: 0.62rem; color: #7a6e5a; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
   .transcribe-btn { margin-top: 2px; padding: 4px 6px; font-size: 0.58rem; font-family: inherit; background: #3d3020; color: #f5f0e8; border: none; border-radius: 3px; cursor: pointer; max-width: 90px; line-height: 1.2; }
   .transcribe-btn:hover { background: #52432e; }
@@ -60,8 +56,6 @@
   .list-item { display: flex; align-items: center; gap: 12px; padding: 5px 0; border-bottom: 1px solid #e8e2d4; }
   .list-item-img-wrap { position: relative; width: 48px; height: 38px; overflow: hidden; cursor: pointer; flex-shrink: 0; border: 1px solid #c8bfa8; border-radius: 2px; background: #e0d9cc; }
   .list-item-img-wrap img { position: absolute; top: 50%; left: 50%; transform-origin: center; transform: translate(-50%,-50%); width: 48px; height: 38px; object-fit: cover; }
-  .list-item .rot-btn { font-size: 0.85rem; padding: 2px 5px; background: #ede8dc; border: 1px solid #c8bfa8; border-radius: 2px; cursor: pointer; color: #4a3c28; }
-  .list-item .rot-btn:hover { background: #ddd6c4; }
   .list-item-name { font-size: 0.85rem; color: #3d3020; cursor: pointer; flex: 1; }
   .list-item-name:hover { text-decoration: underline; }
   .thumb-item.has-transcription-run .thumb-img-wrap,
@@ -89,17 +83,6 @@
   #runInfoPopover .ri-open:hover { background: #52432e; }
   #runInfoPopover .ri-close { padding: 6px 12px; font-size: 0.78rem; border-radius: 4px; cursor: pointer; font-family: inherit; background: #ede8dc; color: #3d3020; border: 1px solid #b0a48a; }
   .no-results { padding: 40px; text-align: center; color: #9a8a6e; font-style: italic; }
-  /* Selection toolbar */
-  .group-toolbar { display: flex; align-items: center; gap: 7px; padding: 0 0 10px; flex-wrap: wrap; border-bottom: 1px solid #e0d9cc; margin-bottom: 12px; }
-  .sel-info { font-size: 0.83rem; color: #4a3c28; white-space: nowrap; margin-right: 2px; }
-  .tb-btn { padding: 5px 11px; border: 1px solid #b0a48a; background: #fffdf8; border-radius: 4px; cursor: pointer; font-size: 0.82rem; color: #4a3c28; font-family: inherit; white-space: nowrap; }
-  .tb-btn:hover { background: #ede8dc; }
-  .tb-btn.sel-all { border-color: #3d3020; color: #3d3020; }
-  .tb-btn.rot-sel { background: #3d3020; color: #f5f0e8; border-color: #3d3020; }
-  .tb-btn.rot-sel:hover { background: #52432e; }
-  .tb-btn.desel { color: #7a6e5a; }
-  .thumb-item.selected .thumb-img-wrap { box-shadow: 0 0 0 3px #4a7a4a; border-color: #4a7a4a; }
-  .thumb-item.selected .thumb-label { color: #4a7a4a; font-weight: bold; }
   /* Lightbox */
   .lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; }
   .lightbox.hidden { display: none; }
@@ -145,7 +128,7 @@
   .hv-intro p + p { margin-top: 6px; }
   .hv-counties { font-size: 0.85rem; color: #6b5e45; }
   .review-run-btn, .transcribe-btn, #folderBtn, #folderStatus, label[for="runFilter"], #runFilter,
-  #refreshRunIndexBtn, #runIndexStatus, #syncStatus { display: none !important; }
+  #refreshRunIndexBtn, #runIndexStatus { display: none !important; }
 
   .hv-mapwrap { padding: 6px 32px 14px; }
   #hvMap { height: 620px; border: 1px solid #c8bfa8; border-radius: 6px; background: #f5f0e8; }
@@ -213,7 +196,6 @@
     <button id="btnList" onclick="setView('list')">List</button>
   </div>
   <span class="stats" id="stats"></span>
-  <span id="syncStatus" style="font-size:0.82rem;min-width:80px;text-align:right"></span>
   <button class="help-btn" onclick="document.getElementById('helpModal').classList.remove('hidden')" title="User guide">?</button>
 </div>
 <div id="mainTable" class="data-table">
@@ -661,21 +643,17 @@ function render(rows) {
 }
 
 function openTranscribe(fname) {
-  const rot = getRotation(fname);
   const q = new URLSearchParams();
   q.set('file', fname);
-  if (rot) q.set('rot', String(rot));
   window.open('workbench.html?' + q.toString(), '_blank', 'noopener,noreferrer');
 }
 
 /** Opens compare.html with cloud API + R2 (no local JSON required when run loads from Firestore). */
 function openCompareReview(fname, runId) {
   if (!fname) return;
-  const rot = getRotation(fname);
   const q = new URLSearchParams();
   q.set('file', fname);
   if (runId) q.set('run', runId);
-  if (rot) q.set('rot', String(rot));
   window.open('compare.html?' + q.toString(), '_blank', 'noopener,noreferrer');
 }
 
@@ -728,62 +706,11 @@ document.addEventListener('click', function(e) {
   hideRunInfoPopover();
 });
 
-function makeRotBtn(symbol, title, fname, delta) {
-  const btn = document.createElement('button');
-  btn.className = 'rot-btn';
-  btn.title = title;
-  btn.textContent = symbol;
-  btn.addEventListener('click', e => { e.stopPropagation(); rotate(fname, delta); });
-  return btn;
-}
-
 function loadFiles(cell, g) {
   if (cell.dataset.loaded) return;
   cell.dataset.loaded = '1';
 
   if (viewMode === 'thumb') {
-    // ── Toolbar (always visible) ───────────────────────────────────────────
-    const toolbar = document.createElement('div');
-    toolbar.className = 'group-toolbar';
-
-    // Rotate All buttons — always shown
-    const btnRotAllL = document.createElement('button'); btnRotAllL.className = 'tb-btn rot-sel'; btnRotAllL.textContent = '\u21ba Rotate All Left';
-    const btnRotAllR = document.createElement('button'); btnRotAllR.className = 'tb-btn rot-sel'; btnRotAllR.textContent = '\u21bb Rotate All Right';
-    btnRotAllL.addEventListener('click', () => g.files.forEach(f => rotate(f, -90)));
-    btnRotAllR.addEventListener('click', () => g.files.forEach(f => rotate(f,  90)));
-
-    // Divider
-    const div1 = document.createElement('span');
-    div1.style.cssText = 'border-left:1px solid #c8bfa8;height:1.2em;margin:0 2px';
-
-    // Selection buttons — shown only when something is selected
-    const info      = document.createElement('span');       info.className      = 'sel-info';
-    const btnSelAll = document.createElement('button');     btnSelAll.className = 'tb-btn sel-all'; btnSelAll.textContent = 'Select All';
-    const btnDesel  = document.createElement('button');     btnDesel.className  = 'tb-btn desel';   btnDesel.textContent  = 'Deselect All';
-    const btnRotL   = document.createElement('button');     btnRotL.className   = 'tb-btn rot-sel'; btnRotL.textContent   = '\u21ba Rotate Selected';
-    const btnRotR   = document.createElement('button');     btnRotR.className   = 'tb-btn rot-sel'; btnRotR.textContent   = '\u21bb Rotate Selected';
-    const selGroup  = [info, btnDesel, btnRotL, btnRotR];
-    selGroup.forEach(el => { el.classList.add('sel-only'); el.style.display = 'none'; });
-
-    btnSelAll.addEventListener('click', () => { g.files.forEach(f => getSel(g).add(f)); updateSelUI(g, cell); });
-    btnDesel.addEventListener('click',  () => { getSel(g).clear(); updateSelUI(g, cell); });
-    btnRotL.addEventListener('click',   () => getSel(g).forEach(f => rotate(f, -90)));
-    btnRotR.addEventListener('click',   () => getSel(g).forEach(f => rotate(f,  90)));
-
-    toolbar._info     = info;
-    toolbar._selGroup = selGroup;
-
-    toolbar.appendChild(btnRotAllL);
-    toolbar.appendChild(btnRotAllR);
-    toolbar.appendChild(div1);
-    toolbar.appendChild(btnSelAll);
-    toolbar.appendChild(info);
-    toolbar.appendChild(btnDesel);
-    toolbar.appendChild(btnRotL);
-    toolbar.appendChild(btnRotR);
-    cell._toolbar = toolbar;
-    cell.appendChild(toolbar);
-
     // ── Thumbnails — DOM built in batches; images load in parallel ──────────
     const wrap = document.createElement('div');
     wrap.className = 'thumbnails';
@@ -804,38 +731,16 @@ function loadFiles(cell, g) {
 
         const imgWrap = document.createElement('div');
         imgWrap.className = 'thumb-img-wrap';
-        imgWrap.addEventListener('click', e => {
-          if (e.ctrlKey || e.metaKey) {
-            const sel = getSel(g);
-            sel.has(f) ? sel.delete(f) : sel.add(f);
-            updateSelUI(g, cell);
-          } else if (e.shiftKey) {
-            const sel  = getSel(g);
-            const last = lastClickIdx[gKey(g)];
-            const from = last !== undefined ? Math.min(last, idx) : 0;
-            const to   = last !== undefined ? Math.max(last, idx) : idx;
-            for (let i = from; i <= to; i++) sel.add(g.files[i]);
-            updateSelUI(g, cell);
-          } else {
-            openLightbox(g, idx);
-          }
-          lastClickIdx[gKey(g)] = idx;
-        });
+        imgWrap.addEventListener('click', () => openLightbox(g, idx));
 
         const img = document.createElement('img');
         img.dataset.fname = f;
         img.alt = f;
         img.dataset.lazySrc = thumbUrl(f);
         thumbObserver.observe(img);
-        applyImgRotation(img);
-
-        const btns = document.createElement('div');
-        btns.className = 'thumb-btns';
-        btns.appendChild(makeRotBtn('\u21ba', 'Rotate left',  f, -90));
-        btns.appendChild(makeRotBtn('\u21bb', 'Rotate right', f,  90));
+        img.style.transform = 'translate(-50%,-50%)';
 
         imgWrap.appendChild(img);
-        imgWrap.appendChild(btns);
 
         const labelEl = document.createElement('span');
         labelEl.className = 'thumb-label';
@@ -904,7 +809,7 @@ function loadFiles(cell, g) {
         img.alt = f;
         img.dataset.lazySrc = thumbUrl(f);
         thumbObserver.observe(img);
-        applyImgRotation(img);
+        img.style.transform = 'translate(-50%,-50%)';
         imgWrap.appendChild(img);
 
         const name = document.createElement('span');
@@ -934,8 +839,6 @@ function loadFiles(cell, g) {
         });
 
         item.appendChild(imgWrap);
-        item.appendChild(makeRotBtn('\u21ba', 'Rotate left',  f, -90));
-        item.appendChild(makeRotBtn('\u21bb', 'Rotate right', f,  90));
         item.appendChild(reviewBtn);
         item.appendChild(trBtn);
         item.appendChild(name);
@@ -965,113 +868,15 @@ function setView(mode) {
   saveViewerState();
 }
 
-// ── Selection state ──────────────────────────────────────────────────────────
-const selections   = {}; // groupKey -> Set of filenames
-const lastClickIdx = {}; // groupKey -> index of last clicked thumb
-
 function gKey(g) { return g.date + '||' + g.name; }
-function getSel(g) {
-  const k = gKey(g);
-  if (!selections[k]) selections[k] = new Set();
-  return selections[k];
-}
-
-function updateSelUI(g, cell) {
-  const sel     = getSel(g);
-  const toolbar = cell._toolbar;
-  if (!toolbar) return;
-  const hasAny  = sel.size > 0;
-  toolbar._selGroup.forEach(el => el.style.display = hasAny ? '' : 'none');
-  if (hasAny) toolbar._info.textContent = sel.size + ' of ' + g.files.length + ' selected —';
-  cell.querySelectorAll('.thumb-item[data-fname]').forEach(item => {
-    item.classList.toggle('selected', sel.has(item.dataset.fname));
-  });
-}
-
-// ── Rotation state — v4 AI pipeline: this repo's rotations.json + localStorage ─
-// Committed file: https://github.com/markleyboyer/WeatherTranscriber/blob/main/viewer/rotations.json
-// (Does not share with microfilm-archive.) Browser saves overlays to localStorage until you commit JSON.
-const ROTATIONS_JSON_URL =
-  'https://raw.githubusercontent.com/markleyboyer/WeatherTranscriber/main/viewer/rotations.json';
-// v5 from 2026-12-18, when the scans in R2 were turned upright in place: rotations saved before
-// then were for the sideways originals and must not be applied to the upright scans.
-const ROTATIONS_STORAGE_KEY = 'wt_hv_viewer_rotations_v2';
-const rotations  = {};
-const HV_ROTATIONS = {};
-let   pushTimer  = null;
-
-// Load: server file (baseline) then merge saved local adjustments
-(async function loadRotations() {
-  try {
-    let server = {};
-    try {
-      const resp = await fetch(ROTATIONS_JSON_URL + '?t=' + Date.now());
-      if (resp.ok) server = await resp.json();
-    } catch(e) { /* offline or first deploy */ }
-    let saved = {};
-    try {
-      saved = JSON.parse(localStorage.getItem(ROTATIONS_STORAGE_KEY) || '{}');
-    } catch(e) { /* corrupt storage */ }
-    Object.assign(rotations, HV_ROTATIONS, server, saved);
-    document.querySelectorAll('img[data-fname]').forEach(applyImgRotation);
-  } catch(e) { /* rotations optional */ }
-})();
-
-function setSyncStatus(msg, color) {
-  const el = document.getElementById('syncStatus');
-  if (!el) return;
-  el.textContent = msg;
-  el.style.color = color;
-  if (msg) setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 3000);
-}
-
-function schedulePush() {
-  clearTimeout(pushTimer);
-  pushTimer = setTimeout(() => {
-    setSyncStatus('Saving…', '#6b5e45');
-    try {
-      localStorage.setItem(ROTATIONS_STORAGE_KEY, JSON.stringify(rotations));
-      setSyncStatus('Saved locally ✓', '#4a7a4a');
-    } catch(e) {
-      setSyncStatus('Save failed', '#8b3030');
-    }
-  }, 400);
-}
-
-function getRotation(fname) { return rotations[fname] || 0; }
-
-function rotate(fname, delta) {
-  rotations[fname] = ((getRotation(fname) + delta) + 360) % 360;
-  if (rotations[fname] === 0) delete rotations[fname];
-  schedulePush();
-  // Update all visible thumbnail/list images for this file
-  document.querySelectorAll('img[data-fname]').forEach(img => {
-    if (img.dataset.fname === fname) applyImgRotation(img);
-  });
-  // Sync lightbox if it's showing this file
-  if (!document.getElementById('lightbox').classList.contains('hidden')) {
-    const lbImg = document.getElementById('lb-img');
-    if (lbImg.dataset.fname === fname) applyLbRotation(lbImg);
-  }
-}
-
-function applyImgRotation(img) {
-  const deg = getRotation(img.dataset.fname);
-  const swap = deg === 90 || deg === 270;
-  const base = 'translate(-50%,-50%) rotate(' + deg + 'deg)';
-  img.style.transform = swap ? base + ' scale(0.78)' : base;
-}
-
 // Lightbox zoom/pan state
 const lb = { group: null, idx: 0 };
 let lbZoom = 1, lbPanX = 0, lbPanY = 0;
 
-function applyLbRotation(img) {
-  const deg  = getRotation(img.dataset.fname);
-  const swap = deg === 90 || deg === 270;
-  img.style.maxWidth  = swap ? '80vh' : '90vw';
-  img.style.maxHeight = swap ? '90vw' : '80vh';
-  img.style.transform = 'translate(' + lbPanX + 'px,' + lbPanY + 'px) rotate(' + deg + 'deg) scale(' + lbZoom + ')';
+function applyLbTransform(img) {
+  img.style.maxWidth  = '90vw';
+  img.style.maxHeight = '80vh';
+  img.style.transform = 'translate(' + lbPanX + 'px,' + lbPanY + 'px) scale(' + lbZoom + ')';
   const wrap = document.querySelector('.lb-img-wrap');
   wrap.classList.toggle('zoomed', lbZoom > 1);
   const label = document.getElementById('lb-zoom-label');
@@ -1081,7 +886,7 @@ function applyLbRotation(img) {
 function lbZoomBy(factor) {
   lbZoom = Math.min(8, Math.max(1, lbZoom * factor));
   if (lbZoom === 1) { lbPanX = 0; lbPanY = 0; }
-  applyLbRotation(document.getElementById('lb-img'));
+  applyLbTransform(document.getElementById('lb-img'));
 }
 
 function openLightbox(group, idx) {
@@ -1108,7 +913,7 @@ function updateLightbox() {
   const img = document.getElementById('lb-img');
   img.src            = fileUrl(f);
   img.dataset.fname  = f;
-  applyLbRotation(img);
+  applyLbTransform(img);
   document.getElementById('lb-label').textContent   = f;
   document.getElementById('lb-counter').textContent = (lb.idx + 1) + ' / ' + lb.group.files.length;
   document.getElementById('lb-prev').disabled = lb.idx === 0;
@@ -1126,11 +931,9 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape')                  closeLightbox();
   else if (e.key === 'ArrowLeft')          lbNav(-1);
   else if (e.key === 'ArrowRight')         lbNav(1);
-  else if (e.key === 'r' || e.key === 'R') rotate(lb.group.files[lb.idx],  90);
-  else if (e.key === 'l' || e.key === 'L') rotate(lb.group.files[lb.idx], -90);
   else if (e.key === '+' || e.key === '=') lbZoomBy(1.5);
   else if (e.key === '-')                  lbZoomBy(1 / 1.5);
-  else if (e.key === '0')                  { lbZoom = 1; lbPanX = 0; lbPanY = 0; applyLbRotation(document.getElementById('lb-img')); }
+  else if (e.key === '0')                  { lbZoom = 1; lbPanX = 0; lbPanY = 0; applyLbTransform(document.getElementById('lb-img')); }
 });
 
 // Wheel zoom and drag-to-pan — registered after DOM is ready
@@ -1157,7 +960,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!dragging) return;
     lbPanX = startPanX + (e.clientX - startX);
     lbPanY = startPanY + (e.clientY - startY);
-    applyLbRotation(document.getElementById('lb-img'));
+    applyLbTransform(document.getElementById('lb-img'));
   });
   document.addEventListener('mouseup', function() {
     if (!dragging) return;
@@ -1169,7 +972,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (e.target.tagName === 'BUTTON') return;
     if (Math.abs(lbPanX - (startPanX || 0)) < 5 && Math.abs(lbPanY - (startPanY || 0)) < 5) {
       if (lbZoom === 1) { lbZoomBy(2); }
-      else { lbZoom = 1; lbPanX = 0; lbPanY = 0; applyLbRotation(document.getElementById('lb-img')); }
+      else { lbZoom = 1; lbPanX = 0; lbPanY = 0; applyLbTransform(document.getElementById('lb-img')); }
     }
   });
 });
@@ -1255,7 +1058,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <h3>Thumbnail vs List View</h3>
       <p>Use the <strong>Thumbnails</strong> and <strong>List</strong> toggle buttons to switch how images are displayed inside an expanded row.</p>
       <ul>
-        <li><strong>Thumbnails</strong> &mdash; a grid of image previews. Best for quickly spotting which images are rotated or identifying content at a glance.</li>
+        <li><strong>Thumbnails</strong> &mdash; a grid of image previews. Best for identifying content at a glance.</li>
         <li><strong>List</strong> &mdash; a compact list with a small preview and the full filename. Best for finding specific files by name.</li>
       </ul>
 
@@ -1268,27 +1071,11 @@ document.addEventListener('DOMContentLoaded', function() {
       <p>Keyboard shortcuts (when the lightbox is open):</p>
       <ul>
         <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> &mdash; previous / next image</li>
-        <li><kbd>R</kbd> &mdash; rotate clockwise 90&deg;</li>
-        <li><kbd>L</kbd> &mdash; rotate counter-clockwise 90&deg;</li>
         <li><kbd>+</kbd> / <kbd>-</kbd> &mdash; zoom in / out</li>
         <li><kbd>0</kbd> &mdash; reset zoom to fit</li>
         <li><kbd>Esc</kbd> &mdash; close the lightbox</li>
       </ul>
       <p><strong>Zooming</strong> &mdash; scroll the mouse wheel to zoom in and out, or use the <strong>+</strong> / <strong>&minus;</strong> buttons in the control bar. Click the image to zoom in; click again to reset. When zoomed in, drag the image to pan around it.</p>
-
-      <h3>Rotating Images</h3>
-      <p>Some microfilm scans were filmed sideways and need to be rotated to read correctly.</p>
-      <p><strong>Rotate a single image</strong> &mdash; hover over a thumbnail to reveal &#8634; / &#8635; buttons, or use the <strong>&#8634; CCW</strong> / <strong>&#8635; CW</strong> buttons in the lightbox (<kbd>L</kbd> / <kbd>R</kbd> keys also work).</p>
-      <p><strong>Rotate a whole group at once</strong> &mdash; use the <strong>&#8634; All</strong> / <strong>&#8635; All</strong> buttons in the lightbox to rotate every image in the current group in one click.</p>
-      <p><strong>Rotate a custom selection</strong> &mdash; in thumbnail view, select images first, then use the toolbar that appears above the group:</p>
-      <ul>
-        <li><kbd>Ctrl</kbd> + click (or <kbd>Cmd</kbd> on Mac) &mdash; toggle individual images in or out of the selection</li>
-        <li><kbd>Shift</kbd> + click &mdash; select a range from the last clicked image to this one</li>
-        <li><strong>Select All</strong> &mdash; selects every image in the group</li>
-        <li><strong>Deselect All</strong> &mdash; clears the selection</li>
-        <li><strong>&#8634; Rotate Selected Left / &#8635; Rotate Selected Right</strong> &mdash; rotates only the selected images</li>
-      </ul>
-      <div class="tip">Rotations are saved instantly to your browser and persist across sessions. A future update will let you export and permanently apply them to the image files.</div>
 
       <h3>Tips for Large Folders</h3>
       <ul>
@@ -1309,8 +1096,6 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="lb-bar">
       <button class="lb-btn" id="lb-prev" onclick="lbNav(-1)">&#8592; Prev</button>
-      <button class="lb-btn" onclick="rotate(lb.group.files[lb.idx], -90)" title="Rotate left (L)">&#8634; CCW</button>
-      <button class="lb-btn" onclick="rotate(lb.group.files[lb.idx],  90)" title="Rotate right (R)">&#8635; CW</button>
       <span class="lb-counter" id="lb-counter"></span>
       <button class="lb-btn" onclick="lbZoomBy(1/1.5)" title="Zoom out (-)">&#8722;</button>
       <span class="lb-counter" id="lb-zoom-label" style="min-width:2.8em;text-align:center">1&#xD7;</span>
